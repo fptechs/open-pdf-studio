@@ -1,0 +1,165 @@
+# Personal Windows build of Open PDF Studio with the AutoCAD arrowhead change.
+# The change is embedded below (gzip + base64 of a git diff) and applied before
+# building. Output: an NSIS installer as a downloadable workflow artifact.
+name: Build Windows installer (AutoCAD arrows)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/build-windows-autocad.yml
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: open-pdf-studio
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Apply AutoCAD arrow change
+        shell: bash
+        working-directory: .
+        run: |
+          base64 -d > /tmp/autocad.patch.gz <<'PATCH'
+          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
+          PATCH
+          gunzip -c /tmp/autocad.patch.gz > /tmp/autocad.patch
+          git apply --whitespace=nowarn /tmp/autocad.patch
+          git status --short
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.99.1'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Unit tests for the change
+        shell: bash
+        run: node --test js/pdf/lijnkoppen.test.mjs js/annotations/rendering/leider-tekenen.test.mjs js/annotations/callout-koppen.test.mjs js/pdf/callout-koppen-rondgang.test.mjs js/pdf/tekstvak-leider-koppen-rondgang.test.mjs js/pdf/saver/lijn-uiterlijk.test.mjs js/pdf/maatlijn-koppen-rondgang.test.mjs
+
+      - name: Build pdfium-worker sidecar
+        shell: pwsh
+        working-directory: .
+        run: |
+          cargo build --release -p pdfium-worker
+          New-Item -ItemType Directory -Force open-pdf-studio/src-tauri/binaries | Out-Null
+          Copy-Item target/release/pdfium-worker.exe open-pdf-studio/src-tauri/binaries/pdfium-worker-x86_64-pc-windows-msvc.exe -Force
+
+      - name: Build installer
+        shell: bash
+        run: npm run tauri -- build --bundles nsis --config '{"bundle":{"createUpdaterArtifacts":false}}'
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenPDFStudio-AutoCAD-arrows-installer
+          path: target/release/bundle/nsis/*.exe
+          if-no-files-found: error
